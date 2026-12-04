@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>ClassicTrilogyEnhanced</AssemblyName>
+    <RootNamespace>Cte</RootNamespace>
+    <ApplicationIcon>..\assets\icon.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>$([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/../version.txt').Trim())</Version>
+    <Product>Classic Trilogy Enhanced</Product>
+    <Description>Classic Trilogy Enhanced launcher (unofficial fan project)</Description>
+    <Company>Classic Trilogy Enhanced</Company>
+    <Copyright>Unofficial fan project</Copyright>
+    <DebugType>none</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Management" />
+    <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <EmbeddedResource Include="..\assets\banner.png" LogicalName="banner.png" />
+    <EmbeddedResource Include="..\assets\defaults\gta3.set" LogicalName="defaults.gta3.set" />
+    <EmbeddedResource Include="..\assets\defaults\gta_vc.set" LogicalName="defaults.gta_vc.set" />
+    <EmbeddedResource Include="..\vendor\widescreenfix\GTA3.WidescreenFix.zip" LogicalName="GTA3.WidescreenFix.zip" />
+    <EmbeddedResource Include="..\vendor\widescreenfix\GTAVC.WidescreenFix.zip" LogicalName="GTAVC.WidescreenFix.zip" />
+    <EmbeddedResource Include="..\vendor\widescreenfix\GTASA.WidescreenFix.zip" LogicalName="GTASA.WidescreenFix.zip" />
+    <EmbeddedResource Include="..\vendor\silentpatch\SilentPatchIII.zip" LogicalName="SilentPatchIII.zip" />
+    <EmbeddedResource Include="..\vendor\silentpatch\SilentPatchSA.zip" LogicalName="SilentPatchSA.zip" />
+    <EmbeddedResource Include="..\vendor\silentpatch\SilentPatchDDraw.zip" LogicalName="SilentPatchDDraw.zip" />
+    <EmbeddedResource Include="..\vendor\dxwrapper\dxwrapper-files.zip" LogicalName="dxwrapper-files.zip" />
+    <EmbeddedResource Include="..\vendor\dsoal\DSOAL-Win32.zip" LogicalName="DSOAL-Win32.zip" />
+    <EmbeddedResource Include="..\vendor\reshade\ReShade32.zip" LogicalName="ReShade32.zip" />
+    <EmbeddedResource Include="..\vendor\reshade\CRTLottes.fx" LogicalName="CRTLottes.fx" />
+    <EmbeddedResource Include="..\vendor\reshade\ReShade.fxh" LogicalName="ReShade.fxh" />
+    <EmbeddedResource Include="..\vendor\project2dfx\III.Project2DFX.zip" LogicalName="III.Project2DFX.zip" />
+    <EmbeddedResource Include="..\vendor\project2dfx\VC.Project2DFX.zip" LogicalName="VC.Project2DFX.zip" />
+    <EmbeddedResource Include="..\vendor\project2dfx\SA.Project2DFX.zip" LogicalName="SA.Project2DFX.zip" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

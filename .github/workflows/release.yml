@@ -1,0 +1,54 @@
+# Builds the launcher and publishes it as the repo's one and only release, on every push to main.
+# Uses the owner's token (RELEASE_TOKEN secret) so the release is authored by the owner.
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: true
+
+jobs:
+  release:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build ClassicTrilogyEnhanced.exe
+        run: |
+          dotnet build src/ClassicTrilogyEnhanced.csproj -c Release -o out -nologo
+          ls -la out
+          echo "VERSION=$(head -n1 version.txt | tr -d '\r\n ')" >> "$GITHUB_ENV"
+
+      - name: Replace the release
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+        run: |
+          # Remove every existing release and tag, so only the new one remains
+          for tag in $(gh release list --limit 100 --json tagName -q '.[].tagName'); do
+            gh release delete "$tag" --cleanup-tag --yes
+          done
+          for tag in $(gh api "repos/$GITHUB_REPOSITORY/tags" -q '.[].name'); do
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/tags/$tag" || true
+          done
+          cat > notes.md <<NOTES
+          Installs GTA III, Vice City and San Andreas from your own disc images and starts them with the right disc mounted.
+
+          **How to use:** download \`ClassicTrilogyEnhanced.exe\` below and run it. Pick the folder with your disc images, press **Install all**, then **Play**. The launcher keeps itself up to date.
+
+          Requires your own copy of the games. Contains no game files.
+          NOTES
+          gh release create "v$VERSION" out/ClassicTrilogyEnhanced.exe \
+            --target "$GITHUB_SHA" \
+            --title "v$VERSION" \
+            --notes-file notes.md \
+            --latest

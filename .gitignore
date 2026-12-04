@@ -1,0 +1,117 @@
+# =====================================================================
+# SAFETY FIRST: no Rockstar game data may ever be committed.
+# This repo is public and git history is permanent.
+# If you genuinely need a file type below for ORIGINAL work, add a
+# narrow exception (!path/to/file) and say why in the commit message.
+# =====================================================================
+
+# --- Game installs and staging folders --------------------------------
+/game/
+/games/
+/GTA*/
+/Grand Theft Auto*/
+/gta3/
+/gtavc/
+/gtasa/
+/test-install/
+
+# --- Disc images (PC and PS2) ----------------------------------------
+*.iso
+*.bin
+*.cue
+*.mdf
+*.mds
+*.ccd
+*.sub
+*.nrg
+*.cdi
+*.cso
+*.chd
+*.ecm
+
+# --- Game archives, models, textures, collision, animation ------------
+*.img
+*.dir
+*.dff
+*.txd
+*.col
+*.ifp
+*.cut
+
+# --- Map, script and text data ----------------------------------------
+*.ipl
+*.ide
+*.zon
+*.scm
+*.gxt
+*.fxp
+handling.cfg
+timecyc.dat
+water.dat
+carcols.dat
+pedstats.dat
+weapon.dat
+object.dat
+surface.dat
+particle.cfg
+
+# --- Audio -------------------------------------------------------------
+*.adf
+*.raw
+*.sdt
+*.mp3
+*.wav
+*.ogg
+*.vb
+*.vag
+*.bnk
+/audio/
+**/STREAMS/
+**/SFX/
+
+# --- Video ------------------------------------------------------------
+*.mpg
+*.mpeg
+*.bik
+
+# --- Saves and settings -----------------------------------------------
+*.b
+gta3.set
+gta_vc.set
+gta_sa.set
+
+# --- Executables and binaries (ship builds via GitHub Releases) -------
+*.exe
+*.dll
+*.asi
+*.pdb
+*.lib
+*.obj
+*.ilk
+*.exp
+
+# --- Build output and tooling -----------------------------------------
+/build/
+/bin/
+/obj/
+/out/
+/dist/
+.vs/
+*.user
+*.suo
+*.log
+
+# --- Disc scan reports (may list game file names; share privately) ----
+/reports/
+
+# --- OS junk ------------------------------------------------------------
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# --- C# build output ---
+bin/
+obj/
+
+# Our built-in default settings files (not a player's)
+!assets/defaults/*.set
