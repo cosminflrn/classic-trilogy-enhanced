@@ -1,0 +1,70 @@
+# Builds the launcher and publishes it as the repo's one and only release, on every push to main.
+# Uses the owner's token (RELEASE_TOKEN secret) so the release is authored by the owner.
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: true
+
+jobs:
+  release:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+
+      # Our own game plugin (scripts\cte.asi), 32-bit, with MinHook pinned to its v1.3.3 release
+      - name: Build cte.asi
+        shell: cmd
+        run: |
+          rem The 32-bit MSVC compiler from the runner's Visual Studio (no third-party action: those ran on Node 20)
+          for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set VSDIR=%%i
+          call "%VSDIR%\VC\Auxiliary\Build\vcvarsall.bat" x86 || exit /b 1
+          git clone --depth 1 --branch v1.3.3 https://github.com/TsudaKageyu/minhook.git plugin\minhook || exit /b 1
+          for /f "usebackq delims=" %%v in (`powershell -NoProfile -Command "(Get-Content version.txt -First 1).Trim()"`) do set CTEVER=%%v
+          mkdir plugin\out
+          python plugin\src\embed.py || exit /b 1
+          fxc /nologo /T ps_3_0 /E main /O3 /Vn g_crt_ps /Fh plugin\out\crt_ps.h plugin\src\crt.hlsl || exit /b 1
+          cl /nologo /O2 /MT /EHsc /W3 /LD /DCTE_VERSION=\"%CTEVER%\" /Iplugin\minhook\include /Iplugin\out plugin\src\main.cpp plugin\src\tweaks.cpp plugin\src\crt.cpp plugin\minhook\src\buffer.c plugin\minhook\src\hook.c plugin\minhook\src\trampoline.c plugin\minhook\src\hde\hde32.c /Feplugin\out\cte.asi /link user32.lib winmm.lib || exit /b 1
+          powershell -NoProfile -Command "Compress-Archive -Path plugin\out\cte.asi -DestinationPath plugin\out\cte.zip -Force" || exit /b 1
+          dir plugin\out
+
+      - name: Build ClassicTrilogyEnhanced.exe
+        run: |
+          dotnet build src/ClassicTrilogyEnhanced.csproj -c Release -o out -nologo
+          ls -la out
+          echo "VERSION=$(head -n1 version.txt | tr -d '\r\n ')" >> "$GITHUB_ENV"
+
+      - name: Replace the release
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+        run: |
+          # Remove every existing release and tag, so only the new one remains
+          for tag in $(gh release list --limit 100 --json tagName -q '.[].tagName'); do
+            gh release delete "$tag" --cleanup-tag --yes
+          done
+          for tag in $(gh api "repos/$GITHUB_REPOSITORY/tags" -q '.[].name'); do
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/tags/$tag" || true
+          done
+          cat > notes.md <<NOTES
+          Installs GTA III, Vice City and San Andreas from your own disc images and starts them with the right disc mounted.
+
+          **How to use:** download \`ClassicTrilogyEnhanced.exe\` below and run it. Pick the folder with your disc images, press **Install all**, then **Play**. The launcher keeps itself up to date.
+
+          Requires your own copy of the games. Contains no game files.
+          NOTES
+          gh release create "v$VERSION" out/ClassicTrilogyEnhanced.exe \
+            --target "$GITHUB_SHA" \
+            --title "v$VERSION" \
+            --notes-file notes.md \
+            --latest
