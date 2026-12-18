@@ -1,0 +1,5 @@
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+# Vendored files and built-in assets are used byte for byte (some checked by SHA-256): never convert their line endings
+vendor/** -text
+assets/** -text
