@@ -1,0 +1,103 @@
+0.43.0
++ Graphics: one choice per game, PC, PS2 or Shader. Shader is as realistic as it gets, without the brown and orange tint
++ Shader: whole, soft shadows under every car and person, instead of the games' own flat ones
++ GTA III and Vice City: San Andreas's car camera, with the same height, distance and movement
+! Cars stay planted: with the gas held in a turn the back no longer swings out, in the rain too. The handbrake still slides
+! Wet roads: grass, earth and sand no longer shine like ice
+! Every loading screen is stretched over the whole screen, the first one and Vice City's last picture too
+! Vice City: no title picture for a moment before the loading screens
+0.42.0
++ Realistic graphics: cars, people, poles and trees throw soft shadows, from the sun by day and from the street lamps at night
+0.41.0
++ One switch, Realistic graphics, instead of three: on, lights glow, things have soft shade and wet roads mirror; off, the original PS2 picture
+! GTA III and Vice City: the colours and brightness are exactly the PS2's, as in San Andreas. Vice City was far too bright
+0.40.1
+! All three games: loading or starting a game while a cutscene plays could crash
+0.40.0
++ All three games: Wet roads, a new switch. In the rain, roads mirror the lamps, signs, headlights, cars and the sky
+0.39.0
+! San Andreas: the colours are exactly the PS2's again, nothing of ours on top. Brightness in the middle is the PS2's too
+0.38.1
+! The log says whether Realistic light and Soft shade were drawn
+0.38.0
++ All three games: Soft shade, a new switch. Cars, people and walls have soft shade where they meet the ground
++ All three games: loading screens fill the whole screen, without black sides
+0.37.0
++ All three games: Realistic light, a new switch. Lamps, signs and headlights glow like through a camera, and nights look more natural
+0.36.0
++ GTA III and Vice City: look around with the mouse while driving
++ GTA III and Vice City: the car camera swings behind the car as in San Andreas
++ GTA III and Vice City: the crosshair also shows while you shoot without aiming
+! GTA III and Vice City: cars turn smoothly, without the stumble at the start of a turn
+! GTA III and Vice City: with mouse steering on, left and right always work
+0.35.0
++ GTA III and Vice City: on foot the camera follows you as in San Andreas, closer while you aim
++ GTA III: V steps through near, middle, far and from above
+0.34.0
++ GTA III and Vice City: the crosshair shows only while you aim
++ San Andreas: voices are louder, without turning anything else down
+! GTA III: the first streets of a new game no longer fill in late
+0.33.4
+! While the launcher updates, only Cancel update can be clicked
+0.33.3
++ The center button turns grey while the launcher is not in the middle of the screen
++ A game's settings page says Settings beside its name
+! Settings sit a little further apart, level with their help pop-ups
+0.33.2
++ All settings on or off switches at once, without the waiting cursor
++ Help pop-ups keep the same distance everywhere
+! What's new opens without a sound
+! The pointing hand no longer stays when a pop-up opens
+0.33.1
++ The banner shows Ocean Drive for Vice City, in quieter colours
++ What's new is an icon now, and closes with a click beside it
+! Buttons under an open pop-up no longer stay lit
+0.33.0
++ Fresh start: full health and armour, no police and a repaired car after every load and retry (a switch in each game's settings)
++ The weapon in your hand comes back after an autosave or a mission retry
++ The screen fades into loading and out of it when you're wasted or busted
++ New banner with the three cities' landmarks, and a What's new button
+! GTA III and Vice City: the car's nose stays off the road when you brake
+! San Andreas: the loading music plays again
+0.32.2
++ After Retry mission or dying: full health and armour, and no police after you
++ San Andreas: quick load shows all six loading pictures
+! Radio and other sounds keep their volume while somebody talks
+! GTA III and Vice City: firmer springs, cars no longer rear up or touch the road
+! "Back to your last save" really shows after dying
+! GTA III and Vice City: cars no longer stop by themselves in markers, and scenes can't be sped up any more: both could break missions
+0.32.1
+! A car that blew up stays blown up when the autosave comes back
+! "Autosaved" shows again, and after dying: "Back to your last save"
+! GTA III and Vice City: long, soft cars no longer scrape the road in turns
+! GTA III and Vice City: jams at junctions clear up by themselves
+! GTA III and Vice City: other sounds get quieter while somebody talks in a mission
+! Vice City: the hotel's marker really stops the car
+0.32.0
++ Calm traffic: scared drivers follow the rules again after a few seconds, and nobody ploughs through
++ GTA III and Vice City: voices are louder while you play
+! GTA III: all kinds of cars right after a spawn, not mostly taxis and police
+! Vice City: the car stops in the hotel's marker
+0.31.1
+! "Autosaved" never covers another message any more
+0.31.0
+! San Andreas: the green cast is only taken out in sunny Los Santos around noon; everywhere else the colours are the original ones
+! Vice City: a new game's first autosave comes after Sonny's phone call, so starting one by accident doesn't replace yours
+0.30.0
+! GTA III: a failed mission stays on the loading picture until it starts again
+! San Andreas: natural colours by day, no green cast and not orange
+! Radio: the station's name always shows after switching it on again
+0.29.0
++ Reload after dying: wasted or busted outside a mission loads your last save (new switch)
++ GTA III and Vice City: a failed mission starts again without the extra loading screen
++ San Andreas: warmer, less green colours by day
+! Vice City: the first car and its radio are back after being busted in the opening
+! Vice City: a save that crashes while loading is tried a second way
+0.28.0
++ Cars brake harder and steer while braking
++ Finer steering, less sliding, crashes do half the damage
++ On its roof, left and right roll a car back on its wheels
++ The map also moves with W, A, S, D
++ Settings: every game has its own, help appears when you hover
+! Vice City: no police station or hospital before the first mission
+! Retry mission: back in the middle of the marker
